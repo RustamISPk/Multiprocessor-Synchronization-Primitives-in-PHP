@@ -1,0 +1,10 @@
+version: "3.8"
+services:
+    redis:
+        image: redis:latest
+        volumes:
+            - redis-parser-data:/data
+        ports:
+            - 63791:6379
+volumes:
+    redis-parser-data:
