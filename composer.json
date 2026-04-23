@@ -1,0 +1,15 @@
+{
+    "name": "rustam/multiprocessor-synchronization-primitives-in-php",
+    "autoload": {
+        "psr-4": {
+            "MultiprocessorSynchronization\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "rustam",
+            "email": "bekmansurov-rustam@mail.ru"
+        }
+    ],
+    "require": {}
+}
