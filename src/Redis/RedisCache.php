@@ -14,7 +14,21 @@ class RedisCache extends Redis
         $this->connect($redisHost, $redisPort);
     }
 
-    public function setTimeStamp(): void {
-
+    public function setTimeStamp(float $delay): void
+    {
+        $this->set('last_request_timestamp', $delay);
     }
+
+    public function getTimeStamp(): float
+    {
+        $currentTimestamp = (float)$this->get('last_request_timestamp');
+
+        if (empty($currentTimestamp)) {
+            $currentTimestamp = (float)microtime(true);
+
+            $this->setTimeStamp($currentTimestamp);
+        }
+        return $currentTimestamp;
+    }
+
 }
